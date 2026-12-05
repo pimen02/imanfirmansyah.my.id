@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>iman@portfolio:~$ — Iman Firmansyah</title>
+<meta name="description" content="Portofolio & catatan pribadi Iman Firmansyah.">
+<style>
+  :root {
+    --bg: #0a0e0a;
+    --panel: #0d130d;
+    --green: #33ff66;
+    --green-dim: #1fbf4d;
+    --green-soft: #8dffab;
+    --amber: #ffb000;
+    --muted: #6f8f71;
+    --white: #d7e8d7;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: var(--bg); }
+  body {
+    font-family: ui-monospace, "Cascadia Code", "JetBrains Mono", Menlo, Consolas, "Liberation Mono", monospace;
+    color: var(--green);
+    font-size: clamp(14px, 2.6vw, 16px);
+    line-height: 1.7;
+    min-height: 100vh;
+    padding: 24px 16px 48px;
+    text-shadow: 0 0 6px rgba(51, 255, 102, .25);
+  }
+  .terminal {
+    max-width: 760px;
+    margin: 0 auto;
+    background: var(--panel);
+    border: 1px solid #1e3a22;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 0 40px rgba(51, 255, 102, .08);
+  }
+  .term-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 14px;
+    background: #101a10;
+    border-bottom: 1px solid #1e3a22;
+    color: var(--muted);
+    font-size: .85em;
+  }
+  .dot { width: 11px; height: 11px; border-radius: 50%; display: inline-block; }
+  .dot.r { background: #ff5f56; }
+  .dot.y { background: #ffbd2e; }
+  .dot.g { background: #27c93f; }
+  .term-bar .title { margin-left: 6px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .term-body { padding: 20px 20px 28px; }
+  .line { margin: 18px 0 4px; word-wrap: break-word; }
+  .line:first-child { margin-top: 0; }
+  .prompt { color: var(--green); font-weight: 700; }
+  .cmd { color: var(--amber); }
+  .output { color: var(--white); padding-left: 2px; white-space: pre-wrap; word-wrap: break-word; }
+  .output .dim { color: var(--muted); }
+  .output .hl { color: var(--green-soft); font-weight: 700; }
+  .output .warn { color: var(--amber); }
+  .output a { color: var(--green-soft); }
+  .ascii { color: var(--green-dim); line-height: 1.35; font-size: .92em; }
+  .cursor {
+    display: inline-block;
+    width: .6em; height: 1.15em;
+    background: var(--green);
+    vertical-align: text-bottom;
+    animation: blink 1s steps(1) infinite;
+  }
+  @keyframes blink { 50% { opacity: 0; } }
+  .hint { margin-top: 26px; color: var(--muted); font-size: .85em; }
+  .hint b { color: var(--green-dim); font-weight: 400; }
+  @media (prefers-reduced-motion: reduce) {
+    .cursor { animation: none; }
+  }
+</style>
+</head>
+<body>
+<main class="terminal">
+  <div class="term-bar">
+    <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+    <span class="title">iman@portfolio: ~ — bash</span>
+  </div>
+  <div class="term-body">
+
+    <p class="line"><span class="prompt">iman@portfolio:~$</span> <span class="cmd" id="typed"></span><span class="cursor" id="cursor1"></span></p>
+    <div class="output" id="greeting" hidden><span class="hl">Selamat datang.</span>
+Ini situs portofolio &amp; catatan pribadi saya.
+Ketik perintah di bawah ini — atau gulir ke bawah, semuanya sudah dijalankan untukmu.</div>
+
+    <p class="line"><span class="prompt">iman@portfolio:~$</span> <span class="cmd">whoami</span></p>
+    <div class="output"><span class="hl">Iman Firmansyah</span>
+<span class="dim"># ---------------------------------------------</span>
+Halo, saya Iman. Situs ini masih dalam tahap awal —
+halaman ini sedang disiapkan, isinya akan diisi
+bertahap: portofolio dan catatan pribadi.
+<span class="dim"># ---------------------------------------------</span></div>
+
+    <p class="line"><span class="prompt">iman@portfolio:~$</span> <span class="cmd">ls ~/portofolio</span></p>
+    <div class="output"><span class="dim">total 0</span>
+<span class="warn">belum ada proyek yang ditampilkan.</span>
+<span class="dim"># Portofolio akan muncul di sini setelah diisi.</span></div>
+
+    <p class="line"><span class="prompt">iman@portfolio:~$</span> <span class="cmd">cat ~/catatan.txt</span></p>
+    <div class="output"><span class="dim">== catatan.txt ==</span>
+<span class="warn">catatan-01.txt</span>  — segera hadir
+<span class="warn">catatan-02.txt</span>  — segera hadir
+<span class="warn">catatan-03.txt</span>  — segera hadir
+<span class="dim">== akhir berkas ==</span></div>
+
+    <p class="line"><span class="prompt">iman@portfolio:~$</span> <span class="cursor"></span></p>
+    <p class="hint"><b>$</b> imanfirmansyah.my.id &nbsp;·&nbsp; dibuat dengan GitHub Pages</p>
+
+  </div>
+</main>
+<script>
+(function () {
+  var text = "./halo.sh";
+  var el = document.getElementById("typed");
+  var greet = document.getElementById("greeting");
+  var cursor1 = document.getElementById("cursor1");
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduce) {
+    el.textContent = text;
+    greet.hidden = false;
+    if (cursor1) cursor1.style.display = "none";
+    return;
+  }
+  var i = 0;
+  var timer = setInterval(function () {
+    i++;
+    el.textContent = text.slice(0, i);
+    if (i >= text.length) {
+      clearInterval(timer);
+      setTimeout(function () {
+        greet.hidden = false;
+        if (cursor1) cursor1.style.display = "none";
+      }, 350);
+    }
+  }, 90);
+})();
+</script>
+</body>
+</html>
