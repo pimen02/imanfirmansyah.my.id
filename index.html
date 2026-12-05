@@ -72,6 +72,16 @@
   @keyframes blink { 50% { opacity: 0; } }
   .hint { margin-top: 26px; color: var(--muted); font-size: .85em; }
   .hint b { color: var(--green-dim); font-weight: 400; }
+  .input-line { display: flex; align-items: center; gap: 8px; }
+  .input-line input {
+    flex: 1; min-width: 0;
+    background: transparent; border: 0; outline: 0;
+    color: var(--amber);
+    font: inherit;
+    caret-color: var(--green);
+    text-shadow: inherit;
+    padding: 0;
+  }
   @media (prefers-reduced-motion: reduce) {
     .cursor { animation: none; }
   }
@@ -120,8 +130,10 @@ bertahap: portofolio dan catatan pribadi.
 <span class="warn">catatan-03.txt</span>  — segera hadir
 <span class="dim">== akhir berkas ==</span></div>
 
-    <p class="line"><span class="prompt">iman@portfolio:~$</span> <span class="cursor"></span></p>
-    <p class="hint"><b>$</b> imanfirmansyah.my.id &nbsp;·&nbsp; dibuat dengan GitHub Pages</p>
+    <div id="log"></div>
+
+    <p class="line input-line"><span class="prompt">iman@portfolio:~$</span> <input id="cmd" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" aria-label="Ketik perintah terminal"></p>
+    <p class="hint"><b>$</b> coba ketik <b>help</b> lalu Enter &nbsp;·&nbsp; imanfirmansyah.my.id &nbsp;·&nbsp; dibuat dengan GitHub Pages</p>
 
   </div>
 </main>
@@ -150,6 +162,80 @@ bertahap: portofolio dan catatan pribadi.
       }, 350);
     }
   }, 90);
+})();
+
+(function () {
+  var input = document.getElementById("cmd");
+  var log = document.getElementById("log");
+  var term = document.querySelector(".terminal");
+  if (!input || !log || !term) return;
+
+  function esc(s) {
+    return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  }
+  function out(html) {
+    var d = document.createElement("div");
+    d.className = "output";
+    d.innerHTML = html;
+    log.appendChild(d);
+  }
+  function echo(cmd) {
+    var p = document.createElement("p");
+    p.className = "line";
+    p.innerHTML = '<span class="prompt">iman@portfolio:~$</span> <span class="cmd"></span>';
+    p.querySelector(".cmd").textContent = cmd;
+    log.appendChild(p);
+  }
+
+  var projects = {
+    ulanganku: ["UlanganKu", "https://ulanganku.com"],
+    laris: ["Laris Digital", "https://larisdigital.com"],
+    "laris-digital": ["Laris Digital", "https://larisdigital.com"],
+    coco: ["Sultan Jaya Coco", "https://www.deltajayacoco.my.id/"],
+    sultan: ["Sultan Jaya Coco", "https://www.deltajayacoco.my.id/"],
+    prits: ["Prits", "https://prits.id/landing"]
+  };
+
+  function run(raw) {
+    var cmd = raw.trim();
+    if (!cmd) return;
+    echo(cmd);
+    var parts = cmd.split(/\s+/);
+    var base = parts[0].toLowerCase();
+    if (base === "help") {
+      out("Perintah yang bisa dipakai:\n  <span class=\"hl\">whoami</span> — tentang saya\n  <span class=\"hl\">ls ~/portofolio</span> — daftar proyek\n  <span class=\"hl\">cat ~/catatan.txt</span> — daftar catatan\n  <span class=\"hl\">open &lt;nama&gt;</span> — buka proyek (ulanganku, laris, coco, prits)\n  <span class=\"hl\">clear</span> — bersihkan layar\n  <span class=\"hl\">halo</span> — sapa saya");
+    } else if (base === "whoami") {
+      out("<span class=\"hl\">Iman Firmansyah</span>\nHalo, saya Iman. Situs ini masih dalam tahap awal —\nhalaman ini sedang disiapkan, isinya akan diisi\nbertahap: portofolio dan catatan pribadi.");
+    } else if (base === "ls") {
+      out("<span class=\"dim\">total 4</span>\n<span class=\"hl\">UlanganKu/</span>\n<span class=\"hl\">Laris-Digital/</span>\n<span class=\"hl\">Sultan-Jaya-Coco/</span>\n<span class=\"hl\">Prits/</span>");
+    } else if (base === "cat") {
+      out("<span class=\"dim\">== catatan.txt ==</span>\n<span class=\"warn\">catatan-01.txt</span>  — segera hadir\n<span class=\"warn\">catatan-02.txt</span>  — segera hadir\n<span class=\"warn\">catatan-03.txt</span>  — segera hadir\n<span class=\"dim\">== akhir berkas ==</span>");
+    } else if (base === "open") {
+      var key = (parts[1] || "").toLowerCase();
+      var p = projects[key];
+      if (p) {
+        out("Membuka <span class=\"hl\">" + p[0] + "</span> di tab baru…");
+        window.open(p[1], "_blank", "noopener");
+      } else {
+        out("<span class=\"warn\">open: proyek tidak dikenal: " + esc(parts[1] || "") + "</span>\nCoba: ulanganku, laris, coco, prits");
+      }
+    } else if (base === "clear") {
+      log.innerHTML = "";
+    } else if (base === "halo" || cmd === "./halo.sh") {
+      out("<span class=\"hl\">Selamat datang.</span>\nIni situs portofolio &amp; catatan pribadi saya.");
+    } else {
+      out("bash: " + esc(cmd) + ": command not found — ketik 'help' untuk daftar perintah.");
+    }
+    window.scrollTo({ top: document.body.scrollHeight, behavior: "smooth" });
+  }
+
+  input.addEventListener("keydown", function (e) {
+    if (e.key === "Enter") {
+      run(input.value);
+      input.value = "";
+    }
+  });
+  term.addEventListener("click", function () { input.focus(); });
 })();
 </script>
 </body>
