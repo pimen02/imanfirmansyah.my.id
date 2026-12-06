@@ -374,7 +374,12 @@ menembus atau mengubah apa pun di web kamu.</span></div>
       input.value = "";
     }
   });
-  term.addEventListener("click", function () { input.focus(); });
+  // Klik area kosong terminal -> fokus ke input perintah.
+  // JANGAN rebut fokus kalau kliknya di input/form/link lain (mis. form scan).
+  term.addEventListener("click", function (e) {
+    if (e.target.closest("input, textarea, select, button, a, label")) return;
+    input.focus();
+  });
 })();
 </script>
 </body>
