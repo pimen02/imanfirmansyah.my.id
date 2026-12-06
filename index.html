@@ -3,8 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>iman@portfolio:~$ — Iman Firmansyah</title>
-<meta name="description" content="Portofolio & catatan pribadi Iman Firmansyah.">
+<title>Iman Firmansyah — Developer Produk Digital</title>
+<meta name="description" content="Portofolio: UlanganKu, Laris-Digital, Prits, dan lainnya. Cek keamanan web gratis.">
+<meta property="og:title" content="Iman Firmansyah — Developer Produk Digital">
+<meta property="og:description" content="Portofolio: UlanganKu, Laris-Digital, Prits, dan lainnya. Cek keamanan web gratis.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://imanfirmansyah.my.id">
+<meta property="og:image" content="https://imanfirmansyah.my.id/og.png">
+<meta name="twitter:card" content="summary_large_image">
 <style>
   :root {
     --bg: #0a0e0a;
@@ -128,11 +134,20 @@ Ketik perintah di bawah ini — atau gulir ke bawah, semuanya sudah dijalankan u
 
     <p class="line"><span class="prompt">iman@portfolio:~$</span> <span class="cmd">whoami</span></p>
     <div class="output"><span class="hl">Iman Firmansyah</span>
-<span class="dim"># ---------------------------------------------</span>
-Halo, saya Iman. Situs ini masih dalam tahap awal —
-halaman ini sedang disiapkan, isinya akan diisi
-bertahap: portofolio dan catatan pribadi.
-<span class="dim"># ---------------------------------------------</span></div>
+<span class="dim"># ---------------------------------------------
+# Developer yang membangun produk digital untuk
+# pendidikan dan UMKM Indonesia: dari platform ujian
+# online sampai bot customer service.
+# Stack: Flutter/Dart, Python, JavaScript, Supabase, Node.js
+# Terbuka untuk proyek dan kolaborasi. Ketik `contact`.
+# ---------------------------------------------</span></div>
+
+    <p class="line"><span class="prompt">iman@portfolio:~$</span> <span class="cmd">cat ~/kontak.txt</span></p>
+    <div class="output"><span class="dim">== kontak.txt ==</span>
+whatsapp : <a href="https://wa.me/6289671102061" target="_blank" rel="noopener">+62 896-7110-2061 ↗</a>
+email    : <a href="mailto:imanfirmansyah291@gmail.com">imanfirmansyah291@gmail.com</a>
+github   : <a href="https://github.com/pimen02" target="_blank" rel="noopener">github.com/pimen02 ↗</a>
+<span class="dim">== akhir berkas ==</span></div>
 
     <p class="line"><span class="prompt">iman@portfolio:~$</span> <span class="cmd">ls ~/portofolio</span></p>
     <div class="output"><span class="dim">total 4</span>
@@ -144,16 +159,14 @@ bertahap: portofolio dan catatan pribadi.
   <a href="https://larisdigital.com" target="_blank" rel="noopener">$ open larisdigital.com ↗</a>
 <span class="hl">Sultan-Jaya-Coco/</span> <span class="dim">[live]</span>
   Produsen &amp; eksportir briket arang batok kelapa premium untuk shisha &amp; BBQ.
-  <a href="https://www.deltajayacoco.my.id/" target="_blank" rel="noopener">$ open deltayacoco.my.id ↗</a>
+  <a href="https://www.deltajayacoco.my.id/" target="_blank" rel="noopener">$ open deltajayacoco.my.id ↗</a>
 <span class="hl">Prits/</span> <span class="dim">[live]</span>
   Platform tryout adaptif berbasis IRT untuk persiapan SNBP, SNBT, dan kedinasan.
   <a href="https://prits.id/landing" target="_blank" rel="noopener">$ open prits.id ↗</a></div>
 
     <p class="line"><span class="prompt">iman@portfolio:~$</span> <span class="cmd">cat ~/catatan.txt</span></p>
     <div class="output"><span class="dim">== catatan.txt ==</span>
-<span class="warn">catatan-01.txt</span>  — segera hadir
-<span class="warn">catatan-02.txt</span>  — segera hadir
-<span class="warn">catatan-03.txt</span>  — segera hadir
+<span class="dim">belum ada catatan.</span>
 <span class="dim">== akhir berkas ==</span></div>
 
     <p class="line"><span class="prompt">iman@portfolio:~$</span> <span class="cmd">cek-keamanan --gratis</span></p>
@@ -161,7 +174,10 @@ bertahap: portofolio dan catatan pribadi.
 Masukkan alamat web kamu — dicek: HTTPS, sertifikat TLS,
 security header, dan kebocoran info server.
 <span class="dim">Scan ini hanya pemeriksaan pasif: tidak mencoba
-menembus atau mengubah apa pun di web kamu.</span></div>
+menembus atau mengubah apa pun di web kamu.
+Alamat yang dimasukkan tidak disimpan. Batas: 5 scan
+per jam per pengguna. Hanya untuk web milik sendiri
+atau yang kamu kelola.</span></div>
     <form id="scan-form" class="scan-box" novalidate>
       <div class="row"><span class="prompt">https://</span><input id="scan-url" type="text" placeholder="contoh: tokosaya.com" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Alamat web yang mau di-scan"></div>
       <label class="scan-check"><input id="scan-owner" type="checkbox"> Saya pemilik/pengelola web ini</label>
@@ -324,13 +340,20 @@ menembus atau mengubah apa pun di web kamu.</span></div>
     var parts = cmd.split(/\s+/);
     var base = parts[0].toLowerCase();
     if (base === "help") {
-      out("Perintah yang bisa dipakai:\n  <span class=\"hl\">whoami</span> — tentang saya\n  <span class=\"hl\">ls ~/portofolio</span> — daftar proyek\n  <span class=\"hl\">cat ~/catatan.txt</span> — daftar catatan\n  <span class=\"hl\">open &lt;nama&gt;</span> — buka proyek (ulanganku, laris, coco, prits)\n  <span class=\"hl\">cek-aman &lt;url&gt; --saya-pemilik</span> — cek keamanan web gratis (hanya web milikmu)\n  <span class=\"hl\">clear</span> — bersihkan layar\n  <span class=\"hl\">halo</span> — sapa saya");
+      out("Perintah yang bisa dipakai:\n  <span class=\"hl\">whoami</span> — tentang saya\n  <span class=\"hl\">contact</span> — kontak saya\n  <span class=\"hl\">ls ~/portofolio</span> — daftar proyek\n  <span class=\"hl\">cat ~/catatan.txt</span> — daftar catatan\n  <span class=\"hl\">cat ~/kontak.txt</span> — kontak saya\n  <span class=\"hl\">open &lt;nama&gt;</span> — buka proyek (ulanganku, laris, coco, prits)\n  <span class=\"hl\">cek-aman &lt;url&gt; --saya-pemilik</span> — cek keamanan web gratis (hanya web milikmu)\n  <span class=\"hl\">clear</span> — bersihkan layar\n  <span class=\"hl\">halo</span> — sapa saya");
     } else if (base === "whoami") {
-      out("<span class=\"hl\">Iman Firmansyah</span>\nHalo, saya Iman. Situs ini masih dalam tahap awal —\nhalaman ini sedang disiapkan, isinya akan diisi\nbertahap: portofolio dan catatan pribadi.");
+      out("<span class=\"hl\">Iman Firmansyah</span>\n<span class=\"dim\"># ---------------------------------------------\n# Developer yang membangun produk digital untuk\n# pendidikan dan UMKM Indonesia: dari platform ujian\n# online sampai bot customer service.\n# Stack: Flutter/Dart, Python, JavaScript, Supabase, Node.js\n# Terbuka untuk proyek dan kolaborasi. Ketik `contact`.\n# ---------------------------------------------</span>");
+    } else if (base === "contact") {
+      out("<span class=\"dim\">== kontak.txt ==</span>\nwhatsapp : <a href=\"https://wa.me/6289671102061\" target=\"_blank\" rel=\"noopener\">+62 896-7110-2061 ↗</a>\nemail    : <a href=\"mailto:imanfirmansyah291@gmail.com\">imanfirmansyah291@gmail.com</a>\ngithub   : <a href=\"https://github.com/pimen02\" target=\"_blank\" rel=\"noopener\">github.com/pimen02 ↗</a>\n<span class=\"dim\">== akhir berkas ==</span>");
     } else if (base === "ls") {
       out("<span class=\"dim\">total 4</span>\n<span class=\"hl\">UlanganKu/</span>\n<span class=\"hl\">Laris-Digital/</span>\n<span class=\"hl\">Sultan-Jaya-Coco/</span>\n<span class=\"hl\">Prits/</span>");
     } else if (base === "cat") {
-      out("<span class=\"dim\">== catatan.txt ==</span>\n<span class=\"warn\">catatan-01.txt</span>  — segera hadir\n<span class=\"warn\">catatan-02.txt</span>  — segera hadir\n<span class=\"warn\">catatan-03.txt</span>  — segera hadir\n<span class=\"dim\">== akhir berkas ==</span>");
+      var target = (parts[1] || "").toLowerCase();
+      if (target.indexOf("kontak") !== -1) {
+        out("<span class=\"dim\">== kontak.txt ==</span>\nwhatsapp : <a href=\"https://wa.me/6289671102061\" target=\"_blank\" rel=\"noopener\">+62 896-7110-2061 ↗</a>\nemail    : <a href=\"mailto:imanfirmansyah291@gmail.com\">imanfirmansyah291@gmail.com</a>\ngithub   : <a href=\"https://github.com/pimen02\" target=\"_blank\" rel=\"noopener\">github.com/pimen02 ↗</a>\n<span class=\"dim\">== akhir berkas ==</span>");
+      } else {
+        out("<span class=\"dim\">== catatan.txt ==</span>\n<span class=\"dim\">belum ada catatan.</span>\n<span class=\"dim\">== akhir berkas ==</span>");
+      }
     } else if (base === "open") {
       var key = (parts[1] || "").toLowerCase();
       var p = projects[key];
