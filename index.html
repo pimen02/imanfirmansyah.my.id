@@ -146,7 +146,6 @@ Ketik perintah di bawah ini — atau gulir ke bawah, semuanya sudah dijalankan u
     <div class="output"><span class="dim">== kontak.txt ==</span>
 whatsapp : <a href="https://wa.me/6289671102061" target="_blank" rel="noopener">+62 896-7110-2061 ↗</a>
 email    : <a href="mailto:imanfirmansyah291@gmail.com">imanfirmansyah291@gmail.com</a>
-github   : <a href="https://github.com/pimen02" target="_blank" rel="noopener">github.com/pimen02 ↗</a>
 <span class="dim">== akhir berkas ==</span></div>
 
     <p class="line"><span class="prompt">iman@portfolio:~$</span> <span class="cmd">ls ~/portofolio</span></p>
@@ -344,13 +343,13 @@ atau yang kamu kelola.</span></div>
     } else if (base === "whoami") {
       out("<span class=\"hl\">Iman Firmansyah</span>\n<span class=\"dim\"># ---------------------------------------------\n# Developer yang membangun produk digital untuk\n# pendidikan dan UMKM Indonesia: dari platform ujian\n# online sampai bot customer service.\n# Stack: Flutter/Dart, Python, JavaScript, Supabase, Node.js\n# Terbuka untuk proyek dan kolaborasi. Ketik `contact`.\n# ---------------------------------------------</span>");
     } else if (base === "contact") {
-      out("<span class=\"dim\">== kontak.txt ==</span>\nwhatsapp : <a href=\"https://wa.me/6289671102061\" target=\"_blank\" rel=\"noopener\">+62 896-7110-2061 ↗</a>\nemail    : <a href=\"mailto:imanfirmansyah291@gmail.com\">imanfirmansyah291@gmail.com</a>\ngithub   : <a href=\"https://github.com/pimen02\" target=\"_blank\" rel=\"noopener\">github.com/pimen02 ↗</a>\n<span class=\"dim\">== akhir berkas ==</span>");
+      out("<span class=\"dim\">== kontak.txt ==</span>\nwhatsapp : <a href=\"https://wa.me/6289671102061\" target=\"_blank\" rel=\"noopener\">+62 896-7110-2061 ↗</a>\nemail    : <a href=\"mailto:imanfirmansyah291@gmail.com\">imanfirmansyah291@gmail.com</a>\n<span class=\"dim\">== akhir berkas ==</span>");
     } else if (base === "ls") {
       out("<span class=\"dim\">total 4</span>\n<span class=\"hl\">UlanganKu/</span>\n<span class=\"hl\">Laris-Digital/</span>\n<span class=\"hl\">Sultan-Jaya-Coco/</span>\n<span class=\"hl\">Prits/</span>");
     } else if (base === "cat") {
       var target = (parts[1] || "").toLowerCase();
       if (target.indexOf("kontak") !== -1) {
-        out("<span class=\"dim\">== kontak.txt ==</span>\nwhatsapp : <a href=\"https://wa.me/6289671102061\" target=\"_blank\" rel=\"noopener\">+62 896-7110-2061 ↗</a>\nemail    : <a href=\"mailto:imanfirmansyah291@gmail.com\">imanfirmansyah291@gmail.com</a>\ngithub   : <a href=\"https://github.com/pimen02\" target=\"_blank\" rel=\"noopener\">github.com/pimen02 ↗</a>\n<span class=\"dim\">== akhir berkas ==</span>");
+        out("<span class=\"dim\">== kontak.txt ==</span>\nwhatsapp : <a href=\"https://wa.me/6289671102061\" target=\"_blank\" rel=\"noopener\">+62 896-7110-2061 ↗</a>\nemail    : <a href=\"mailto:imanfirmansyah291@gmail.com\">imanfirmansyah291@gmail.com</a>\n<span class=\"dim\">== akhir berkas ==</span>");
       } else {
         out("<span class=\"dim\">== catatan.txt ==</span>\n<span class=\"dim\">belum ada catatan.</span>\n<span class=\"dim\">== akhir berkas ==</span>");
       }
