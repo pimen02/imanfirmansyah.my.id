@@ -465,7 +465,7 @@ atau yang kamu kelola.</span></div>
     var parts = cmd.split(/\s+/);
     var base = parts[0].toLowerCase();
     if (base === "help") {
-      sink("Perintah yang tersedia:\n  <span class=\"hl\">whoami</span>         siapa saya\n  <span class=\"hl\">contact</span>        kontak saya\n  <span class=\"hl\">ls</span>             lihat portofolio\n  <span class=\"hl\">catatan</span>        baca catatan\n  <span class=\"hl\">cek-keamanan</span>   cek keamanan web gratis\n  <span class=\"hl\">clear</span>          bersihkan layar\n  <span class=\"hl\">help</span>           tampilkan bantuan ini\n\nTip: gunakan panah atas/bawah untuk mengulang perintah.");
+      sink("Perintah yang tersedia:\n  <span class=\"hl\">whoami</span>         siapa saya\n  <span class=\"hl\">contact</span>        kontak saya\n  <span class=\"hl\">ls</span>             lihat portofolio\n  <span class=\"hl\">catatan</span>        baca catatan\n  <span class=\"hl\">cek-keamanan</span>   cek keamanan web gratis\n  <span class=\"hl\">clear</span>          bersihkan layar\n  <span class=\"hl\">exit</span>           sampai jumpa\n  <span class=\"hl\">help</span>           tampilkan bantuan ini\n\nTip: gunakan panah atas/bawah untuk mengulang perintah.");
     } else if (base === "whoami") {
       sink("<span class=\"hl\">Iman Firmansyah</span>\n<span class=\"dim\"># ---------------------------------------------\n# Developer yang membangun produk digital untuk\n# pendidikan dan UMKM Indonesia: dari platform ujian\n# online sampai bot customer service.\n# Stack: Flutter/Dart, Python, JavaScript, Supabase, Node.js\n# Terbuka untuk proyek dan kolaborasi. Ketik `contact`.\n# ---------------------------------------------</span>");
     } else if (base === "contact") {
@@ -498,6 +498,8 @@ atau yang kamu kelola.</span></div>
       var target = parts[1] || "";
       var confirmed = parts.indexOf("--saya-pemilik") !== -1;
       runScan(target, confirmed, sink);
+    } else if (base === "exit") {
+      sink("<span class=\"hl\">Sampai jumpa.</span>\nTerima kasih sudah mampir ke web saya.");
     } else if (base === "clear") {
       if (sink === topOut) { topOutEl.innerHTML = ""; topOutEl.hidden = true; } else { log.innerHTML = ""; }
     } else if (base === "halo" || cmd === "./halo.sh") {
