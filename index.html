@@ -167,6 +167,7 @@ status   : terbuka untuk proyek &amp; kolaborasi
     <p class="line"><span class="prompt">iman@portfolio:~$</span> <span class="cmd">cat ~/catatan.txt</span></p>
     <div class="output"><span class="dim">== catatan.txt ==</span>
 catatan-01.txt — Membangun platform ujian online untuk sekolah
+catatan-02.txt — Cek keamanan web kamu, sebelum hacker yang ngecek
 <span class="dim">== akhir berkas ==</span></div>
 
     <p class="line"><span class="prompt">iman@portfolio:~$</span> <span class="cmd">cat ~/catatan/catatan-01.txt</span></p>
@@ -193,6 +194,66 @@ menginstall, dan terus memperkuat server supaya ujian ribuan siswa serentak
 tetap stabil.
 
 Coba langsung: <a href="https://ulanganku.com" target="_blank" rel="noopener">ulanganku.com ↗</a>
+<span class="dim">== akhir berkas ==</span></div>
+
+    <p class="line"><span class="prompt">iman@portfolio:~$</span> <span class="cmd">cat ~/catatan/catatan-02.txt</span></p>
+    <div class="output"><span class="dim">== catatan-02.txt ==</span>
+<span class="hl">Cek keamanan web kamu, sebelum hacker yang ngecek</span>
+
+Kenapa saya bikin cek keamanan web
+Saya sering ketemu web UMKM dan sekolah yang kelihatannya jalan normal,
+tapi di belakangnya ada celah yang gampang banget dimanfaatkan — HTTPS
+belum aktif, header keamanan kosong, versi server kebuka di publik.
+Pemiliknya biasanya baru tahu setelah ada yang iseng masuk, atau setelah
+datanya bocor.
+
+Makanya saya bikin cek keamanan di web ini: supaya pemilik web bisa tahu
+kondisi webnya sendiri dulu, sebelum orang lain yang ngecek duluan.
+
+Yang dicek di scan gratis
+Scan gratis di bawah ini cuma baca apa yang memang dipublikasikan server
+kamu — HTTPS-nya aktif atau tidak, sertifikatnya masih berlaku atau
+tidak, header keamanannya ada atau tidak, dan info server yang bocor
+atau tidak. Tidak ada percobaan menembus, tidak ada yang diubah di web
+kamu. Hasilnya skor 0–100 plus ringkasan masalahnya, gratis, tanpa daftar.
+
+Kalau skornya bagus, ya sudah, tinggal dipertahankan. Kalau skornya
+jelek, itu bukan vonis — itu peta, biar kamu tahu mana yang harus
+diberesin duluan.
+
+Kalau mau lebih dalam dari skor
+Skor gratis itu cuma permukaan. Kalau kamu mau tahu detailnya — temuan
+apa saja, seberapa parah, dan mana yang harus diperbaiki duluan — ada
+Quick Scan. Saya yang periksa webnya, lalu saya kirim laporan tertulis
+yang isinya daftar temuan, tingkat keparahannya, dan urutan prioritasnya.
+Cocok buat satu web kecil, dan biasanya selesai dalam 3–5 hari kerja.
+
+Buat web yang lebih besar, atau yang pegang data penting dan transaksi,
+ada Full Assessment. Ini pemeriksaan menyeluruh untuk web dan API-nya,
+mengikuti standar OWASP Top 10. Hasilnya bukan cuma daftar — ada bukti
+temuannya, rekomendasi perbaikannya, dan satu kali tes ulang setelah
+kamu perbaiki, buat memastikan celahnya benar-benar tertutup. Biasanya
+selesai dalam 1–2 minggu, tergantung kompleksitas webnya.
+
+Kalau kamu tidak mau repot memperbaiki sendiri, ada Perbaikan /
+Hardening. Saya yang perbaiki temuannya — header, TLS, konfigurasi
+server — lalu dites ulang. Ruang lingkupnya mengikuti jumlah dan berat
+temuannya, jadi dibahas dulu sebelum mulai.
+
+Terakhir, buat yang mau webnya dipantau terus, ada Monitoring Bulanan.
+Web kamu dicek berkala tiap bulan — komponen yang sudah usang, sertifikat
+yang mau kedaluwarsa, dan perubahan yang mencurigakan — lalu kamu dapat
+laporan bulanannya. Jadi tidak perlu menunggu ada masalah dulu baru ketahuan.
+
+Semua pemeriksaan yang aktif — yang mencoba menembus, bukan cuma membaca —
+hanya saya lakukan atas izin tertulis pemilik web, dan hanya untuk web
+milik sendiri atau yang kamu kelola. Itu aturannya, dan saya pegang itu.
+
+Coba yang gratis dulu di bawah
+Tidak perlu langsung memutuskan apa-apa. Coba scan gratis di bawah ini
+dulu — masukkan alamat web kamu, centang bahwa itu web milikmu, lalu
+lihat skornya. Kalau setelah itu kamu mau tanya-tanya soal detailnya,
+chat saya lewat WhatsApp, link-nya ada di hasil scan.
 <span class="dim">== akhir berkas ==</span></div>
 
     <p class="line"><span class="prompt">iman@portfolio:~$</span> <span class="cmd">cek-keamanan --gratis</span></p>
@@ -372,7 +433,7 @@ atau yang kamu kelola.</span></div>
     } else if (base === "contact") {
       out("<span class=\"dim\">== kontak.txt ==</span>\nwhatsapp : <a href=\"https://wa.me/6289671102061?text=Halo%20Iman,%20saya%20lihat%20portofoliomu\" target=\"_blank\" rel=\"noopener\">+62 896-7110-2061 ↗</a>\nemail    : <a href=\"mailto:imanfirmansyah291@gmail.com\">imanfirmansyah291@gmail.com</a>\nstatus   : terbuka untuk proyek &amp; kolaborasi\n<span class=\"dim\">== akhir berkas ==</span>");
     } else if (base === "catatan") {
-      out("<span class=\"dim\">== catatan.txt ==</span>\ncatatan-01.txt — Membangun platform ujian online untuk sekolah\n<span class=\"dim\">== akhir berkas ==</span>\nKetik: <span class=\"hl\">cat ~/catatan/catatan-01.txt</span> untuk membacanya.");
+      out("<span class=\"dim\">== catatan.txt ==</span>\ncatatan-01.txt — Membangun platform ujian online untuk sekolah\ncatatan-02.txt — Cek keamanan web kamu, sebelum hacker yang ngecek\n<span class=\"dim\">== akhir berkas ==</span>\nKetik: <span class=\"hl\">cat ~/catatan/catatan-01.txt</span> atau <span class=\"hl\">cat ~/catatan/catatan-02.txt</span> untuk membacanya.");
     } else if (base === "ls") {
       out("<span class=\"dim\">total 4</span>\n<span class=\"hl\">UlanganKu/</span>\n<span class=\"hl\">Laris-Digital/</span>\n<span class=\"hl\">Sultan-Jaya-Coco/</span>\n<span class=\"hl\">Prits/</span>");
     } else if (base === "cat") {
@@ -381,8 +442,10 @@ atau yang kamu kelola.</span></div>
         out("<span class=\"dim\">== kontak.txt ==</span>\nwhatsapp : <a href=\"https://wa.me/6289671102061?text=Halo%20Iman,%20saya%20lihat%20portofoliomu\" target=\"_blank\" rel=\"noopener\">+62 896-7110-2061 ↗</a>\nemail    : <a href=\"mailto:imanfirmansyah291@gmail.com\">imanfirmansyah291@gmail.com</a>\nstatus   : terbuka untuk proyek &amp; kolaborasi\n<span class=\"dim\">== akhir berkas ==</span>");
       } else if (target.indexOf("catatan-01") !== -1) {
         out("<span class=\"dim\">== catatan-01.txt ==</span>\n<span class=\"hl\">Membangun platform ujian online untuk sekolah</span>\n\nKenapa saya membuatnya\nDi sekolah, ujian masih banyak yang pakai kertas — mengoreksinya lambat,\nmengawasinya susah, dan hasilnya lama keluar. Saya membangun UlanganKu supaya\nujian bisa jalan online: soal tersimpan rapi di bank soal, nilai keluar\notomatis, dan guru bisa memantau siswa secara realtime.\n\nYang saya pelajari\n- Monitoring realtime harus tetap ringan walau 1.400 siswa ujian bersamaan —\n  saya sampai menguji beban berkali-kali dan mengoptimalkan servernya.\n- Koneksi siswa bisa putus kapan saja — jawaban harus tersimpan otomatis dan\n  tidak hilang walau submit gagal.\n- Guru lebih butuh kemudahan daripada fitur: yang penting gampang dipakai,\n  bukan banyak tombol.\n\nYang akan saya lakukan berikutnya\nBerikutnya saya mau aplikasinya masuk Play Store supaya siswa lebih gampang\nmenginstall, dan terus memperkuat server supaya ujian ribuan siswa serentak\ntetap stabil.\n\nCoba langsung: <a href=\"https://ulanganku.com\" target=\"_blank\" rel=\"noopener\">ulanganku.com ↗</a>\n<span class=\"dim\">== akhir berkas ==</span>");
+      } else if (target.indexOf("catatan-02") !== -1) {
+        out("<span class=\"dim\">== catatan-02.txt ==</span>\n<span class=\"hl\">Cek keamanan web kamu, sebelum hacker yang ngecek</span>\n\nKenapa saya bikin cek keamanan web\nSaya sering ketemu web UMKM dan sekolah yang kelihatannya jalan normal,\ntapi di belakangnya ada celah yang gampang banget dimanfaatkan — HTTPS\nbelum aktif, header keamanan kosong, versi server kebuka di publik.\nPemiliknya biasanya baru tahu setelah ada yang iseng masuk, atau setelah\ndatanya bocor.\n\nMakanya saya bikin cek keamanan di web ini: supaya pemilik web bisa tahu\nkondisi webnya sendiri dulu, sebelum orang lain yang ngecek duluan.\n\nYang dicek di scan gratis\nScan gratis di bawah ini cuma baca apa yang memang dipublikasikan server\nkamu — HTTPS-nya aktif atau tidak, sertifikatnya masih berlaku atau\ntidak, header keamanannya ada atau tidak, dan info server yang bocor\natau tidak. Tidak ada percobaan menembus, tidak ada yang diubah di web\nkamu. Hasilnya skor 0–100 plus ringkasan masalahnya, gratis, tanpa daftar.\n\nKalau skornya bagus, ya sudah, tinggal dipertahankan. Kalau skornya\njelek, itu bukan vonis — itu peta, biar kamu tahu mana yang harus\ndiberesin duluan.\n\nKalau mau lebih dalam dari skor\nSkor gratis itu cuma permukaan. Kalau kamu mau tahu detailnya — temuan\napa saja, seberapa parah, dan mana yang harus diperbaiki duluan — ada\nQuick Scan. Saya yang periksa webnya, lalu saya kirim laporan tertulis\nyang isinya daftar temuan, tingkat keparahannya, dan urutan prioritasnya.\nCocok buat satu web kecil, dan biasanya selesai dalam 3–5 hari kerja.\n\nBuat web yang lebih besar, atau yang pegang data penting dan transaksi,\nada Full Assessment. Ini pemeriksaan menyeluruh untuk web dan API-nya,\nmengikuti standar OWASP Top 10. Hasilnya bukan cuma daftar — ada bukti\ntemuannya, rekomendasi perbaikannya, dan satu kali tes ulang setelah\nkamu perbaiki, buat memastikan celahnya benar-benar tertutup. Biasanya\nselesai dalam 1–2 minggu, tergantung kompleksitas webnya.\n\nKalau kamu tidak mau repot memperbaiki sendiri, ada Perbaikan /\nHardening. Saya yang perbaiki temuannya — header, TLS, konfigurasi\nserver — lalu dites ulang. Ruang lingkupnya mengikuti jumlah dan berat\ntemuannya, jadi dibahas dulu sebelum mulai.\n\nTerakhir, buat yang mau webnya dipantau terus, ada Monitoring Bulanan.\nWeb kamu dicek berkala tiap bulan — komponen yang sudah usang, sertifikat\nyang mau kedaluwarsa, dan perubahan yang mencurigakan — lalu kamu dapat\nlaporan bulanannya. Jadi tidak perlu menunggu ada masalah dulu baru ketahuan.\n\nSemua pemeriksaan yang aktif — yang mencoba menembus, bukan cuma membaca —\nhanya saya lakukan atas izin tertulis pemilik web, dan hanya untuk web\nmilik sendiri atau yang kamu kelola. Itu aturannya, dan saya pegang itu.\n\nCoba yang gratis dulu di bawah\nTidak perlu langsung memutuskan apa-apa. Coba scan gratis di bawah ini\ndulu — masukkan alamat web kamu, centang bahwa itu web milikmu, lalu\nlihat skornya. Kalau setelah itu kamu mau tanya-tanya soal detailnya,\nchat saya lewat WhatsApp, link-nya ada di hasil scan.\n<span class=\"dim\">== akhir berkas ==</span>");
       } else {
-        out("<span class=\"dim\">== catatan.txt ==</span>\ncatatan-01.txt — Membangun platform ujian online untuk sekolah\n<span class=\"dim\">== akhir berkas ==</span>");
+        out("<span class=\"dim\">== catatan.txt ==</span>\ncatatan-01.txt — Membangun platform ujian online untuk sekolah\ncatatan-02.txt — Cek keamanan web kamu, sebelum hacker yang ngecek\n<span class=\"dim\">== akhir berkas ==</span>");
       }
     } else if (base === "open") {
       var key = (parts[1] || "").toLowerCase();
