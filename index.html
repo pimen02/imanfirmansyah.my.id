@@ -198,62 +198,75 @@ Coba langsung: <a href="https://ulanganku.com" target="_blank" rel="noopener">ul
 
     <p class="line"><span class="prompt">iman@portfolio:~$</span> <span class="cmd">cat ~/catatan/catatan-02.txt</span></p>
     <div class="output"><span class="dim">== catatan-02.txt ==</span>
-<span class="hl">Cek keamanan web kamu, sebelum hacker yang ngecek</span>
+Cek keamanan web kamu, sebelum hacker yang ngecek
 
-Kenapa saya bikin cek keamanan web
-Saya sering ketemu web yang kelihatannya jalan normal,
-tapi di belakangnya ada celah yang gampang banget dimanfaatkan — HTTPS
-belum aktif, header keamanan kosong, versi server kebuka di publik.
-Pemiliknya biasanya baru tahu setelah ada yang iseng masuk, atau setelah
-datanya bocor.
+== latar belakang ==
+Banyak web yang terlihat berjalan normal, tetapi memiliki celah
+keamanan: HTTPS tidak aktif, header keamanan tidak ada, dan informasi
+versi server terbuka di publik. Pemilik web sering baru mengetahui
+celah tersebut setelah terjadi penyusupan atau kebocoran data.
 
-Makanya saya bikin cek keamanan di web ini: supaya pemilik web bisa tahu
-kondisi webnya sendiri dulu, sebelum orang lain yang ngecek duluan.
+Saya membuat fitur cek keamanan di web ini agar pemilik web dapat
+mengetahui kondisi webnya sendiri terlebih dahulu.
 
-Yang dicek di scan gratis
-Scan gratis di bawah ini cuma baca apa yang memang dipublikasikan server
-kamu — HTTPS-nya aktif atau tidak, sertifikatnya masih berlaku atau
-tidak, header keamanannya ada atau tidak, dan info server yang bocor
-atau tidak. Tidak ada percobaan menembus, tidak ada yang diubah di web
-kamu. Hasilnya skor 0–100 plus ringkasan masalahnya, gratis, tanpa daftar.
+== scan gratis ==
+Scan gratis di bawah ini bersifat pasif. Pemeriksaan hanya membaca
+data yang dipublikasikan server:
+- status HTTPS
+- masa berlaku sertifikat TLS
+- security header
+- informasi server yang terbuka di publik
 
-Kalau skornya bagus, ya sudah, tinggal dipertahankan. Kalau skornya
-jelek, itu bukan vonis — itu peta, biar kamu tahu mana yang harus
-diberesin duluan.
+Scan ini tidak mencoba menembus sistem dan tidak mengubah apa pun
+di web yang diperiksa. Hasilnya berupa skor 0-100 beserta ringkasan
+temuan. Tidak perlu mendaftar.
 
-Kalau mau lebih dalam dari skor
-Skor gratis itu cuma permukaan. Kalau kamu mau tahu detailnya — temuan
-apa saja, seberapa parah, dan mana yang harus diperbaiki duluan — ada
-Quick Scan. Saya yang periksa webnya, lalu saya kirim laporan tertulis
-yang isinya daftar temuan, tingkat keparahannya, dan urutan prioritasnya.
-Cocok buat satu web kecil, dan biasanya selesai dalam 3–5 hari kerja.
+Skor yang baik perlu dipertahankan. Skor yang rendah menunjukkan
+bagian yang perlu diperbaiki terlebih dahulu.
 
-Buat web yang lebih besar, atau yang pegang data penting dan transaksi,
-ada Full Assessment. Ini pemeriksaan menyeluruh untuk web dan API-nya,
-mengikuti standar OWASP Top 10. Hasilnya bukan cuma daftar — ada bukti
-temuannya, rekomendasi perbaikannya, dan satu kali tes ulang setelah
-kamu perbaiki, buat memastikan celahnya benar-benar tertutup. Biasanya
-selesai dalam 1–2 minggu, tergantung kompleksitas webnya.
+== quick scan ==
+Untuk detail di luar skor, tersedia Quick Scan.
+- Laporan tertulis
+- Daftar temuan beserta tingkat keparahan
+- Urutan prioritas perbaikan
+- Untuk satu web kecil
+- Waktu pengerjaan: 3-5 hari kerja
 
-Kalau kamu tidak mau repot memperbaiki sendiri, ada Perbaikan /
-Hardening. Saya yang perbaiki temuannya — header, TLS, konfigurasi
-server — lalu dites ulang. Ruang lingkupnya mengikuti jumlah dan berat
-temuannya, jadi dibahas dulu sebelum mulai.
+== full assessment ==
+Untuk web dan API yang lebih besar, atau yang mengelola data penting
+dan transaksi, tersedia Full Assessment.
+- Pemeriksaan menyeluruh web dan API
+- Mengikuti standar OWASP Top 10
+- Laporan beserta bukti temuan
+- Rekomendasi perbaikan
+- Satu kali tes ulang setelah perbaikan
+- Waktu pengerjaan: 1-2 minggu, tergantung kompleksitas
 
-Terakhir, buat yang mau webnya dipantau terus, ada Monitoring Bulanan.
-Web kamu dicek berkala tiap bulan — komponen yang sudah usang, sertifikat
-yang mau kedaluwarsa, dan perubahan yang mencurigakan — lalu kamu dapat
-laporan bulanannya. Jadi tidak perlu menunggu ada masalah dulu baru ketahuan.
+== perbaikan / hardening ==
+Untuk pemilik web yang tidak ingin memperbaiki sendiri, tersedia
+layanan Perbaikan / Hardening.
+- Perbaikan header keamanan, TLS, dan konfigurasi server
+- Tes ulang setelah perbaikan
+- Ruang lingkup dibahas terlebih dahulu, mengikuti jumlah dan
+  tingkat keparahan temuan
 
-Semua pemeriksaan yang aktif — yang mencoba menembus, bukan cuma membaca —
-hanya saya lakukan atas izin tertulis pemilik web, dan hanya untuk web
-milik sendiri atau yang kamu kelola. Itu aturannya, dan saya pegang itu.
+== monitoring bulanan ==
+Untuk pemantauan berkelanjutan, tersedia Monitoring Bulanan.
+- Pemeriksaan berkala setiap bulan
+- Pemantauan komponen yang sudah usang
+- Pemantauan sertifikat yang akan kedaluwarsa
+- Laporan bulanan
 
-Coba yang gratis dulu di bawah
-Tidak perlu langsung memutuskan apa-apa. Coba scan gratis di bawah ini
-dulu — masukkan alamat web kamu, centang bahwa itu web milikmu, lalu
-lihat skornya. Kalau setelah itu kamu mau tanya-tanya soal detailnya,
-chat saya lewat WhatsApp, link-nya ada di hasil scan.
+== aturan pemeriksaan aktif ==
+Pemeriksaan aktif, yaitu pemeriksaan yang mencoba menembus sistem,
+hanya dilakukan dengan izin tertulis dari pemilik web, dan hanya
+untuk web milik sendiri atau yang dikelola oleh pemilik tersebut.
+
+== coba scan gratis ==
+Silakan coba scan gratis di bawah ini terlebih dahulu. Masukkan
+alamat web, centang pernyataan kepemilikan, lalu lihat skornya.
+Untuk pertanyaan mengenai detail hasil scan, hubungi saya melalui
+WhatsApp. Tautan tersedia di hasil scan.
 <span class="dim">== akhir berkas ==</span></div>
 
     <p class="line"><span class="prompt">iman@portfolio:~$</span> <span class="cmd">cek-keamanan --gratis</span></p>
@@ -443,7 +456,7 @@ atau yang kamu kelola.</span></div>
       } else if (target.indexOf("catatan-01") !== -1) {
         out("<span class=\"dim\">== catatan-01.txt ==</span>\n<span class=\"hl\">Membangun platform ujian online untuk sekolah</span>\n\nKenapa saya membuatnya\nDi sekolah, ujian masih banyak yang pakai kertas — mengoreksinya lambat,\nmengawasinya susah, dan hasilnya lama keluar. Saya membangun UlanganKu supaya\nujian bisa jalan online: soal tersimpan rapi di bank soal, nilai keluar\notomatis, dan guru bisa memantau siswa secara realtime.\n\nYang saya pelajari\n- Monitoring realtime harus tetap ringan walau 1.400 siswa ujian bersamaan —\n  saya sampai menguji beban berkali-kali dan mengoptimalkan servernya.\n- Koneksi siswa bisa putus kapan saja — jawaban harus tersimpan otomatis dan\n  tidak hilang walau submit gagal.\n- Guru lebih butuh kemudahan daripada fitur: yang penting gampang dipakai,\n  bukan banyak tombol.\n\nYang akan saya lakukan berikutnya\nBerikutnya saya mau aplikasinya masuk Play Store supaya siswa lebih gampang\nmenginstall, dan terus memperkuat server supaya ujian ribuan siswa serentak\ntetap stabil.\n\nCoba langsung: <a href=\"https://ulanganku.com\" target=\"_blank\" rel=\"noopener\">ulanganku.com ↗</a>\n<span class=\"dim\">== akhir berkas ==</span>");
       } else if (target.indexOf("catatan-02") !== -1) {
-        out("<span class=\"dim\">== catatan-02.txt ==</span>\n<span class=\"hl\">Cek keamanan web kamu, sebelum hacker yang ngecek</span>\n\nKenapa saya bikin cek keamanan web\nSaya sering ketemu web yang kelihatannya jalan normal,\ntapi di belakangnya ada celah yang gampang banget dimanfaatkan — HTTPS\nbelum aktif, header keamanan kosong, versi server kebuka di publik.\nPemiliknya biasanya baru tahu setelah ada yang iseng masuk, atau setelah\ndatanya bocor.\n\nMakanya saya bikin cek keamanan di web ini: supaya pemilik web bisa tahu\nkondisi webnya sendiri dulu, sebelum orang lain yang ngecek duluan.\n\nYang dicek di scan gratis\nScan gratis di bawah ini cuma baca apa yang memang dipublikasikan server\nkamu — HTTPS-nya aktif atau tidak, sertifikatnya masih berlaku atau\ntidak, header keamanannya ada atau tidak, dan info server yang bocor\natau tidak. Tidak ada percobaan menembus, tidak ada yang diubah di web\nkamu. Hasilnya skor 0–100 plus ringkasan masalahnya, gratis, tanpa daftar.\n\nKalau skornya bagus, ya sudah, tinggal dipertahankan. Kalau skornya\njelek, itu bukan vonis — itu peta, biar kamu tahu mana yang harus\ndiberesin duluan.\n\nKalau mau lebih dalam dari skor\nSkor gratis itu cuma permukaan. Kalau kamu mau tahu detailnya — temuan\napa saja, seberapa parah, dan mana yang harus diperbaiki duluan — ada\nQuick Scan. Saya yang periksa webnya, lalu saya kirim laporan tertulis\nyang isinya daftar temuan, tingkat keparahannya, dan urutan prioritasnya.\nCocok buat satu web kecil, dan biasanya selesai dalam 3–5 hari kerja.\n\nBuat web yang lebih besar, atau yang pegang data penting dan transaksi,\nada Full Assessment. Ini pemeriksaan menyeluruh untuk web dan API-nya,\nmengikuti standar OWASP Top 10. Hasilnya bukan cuma daftar — ada bukti\ntemuannya, rekomendasi perbaikannya, dan satu kali tes ulang setelah\nkamu perbaiki, buat memastikan celahnya benar-benar tertutup. Biasanya\nselesai dalam 1–2 minggu, tergantung kompleksitas webnya.\n\nKalau kamu tidak mau repot memperbaiki sendiri, ada Perbaikan /\nHardening. Saya yang perbaiki temuannya — header, TLS, konfigurasi\nserver — lalu dites ulang. Ruang lingkupnya mengikuti jumlah dan berat\ntemuannya, jadi dibahas dulu sebelum mulai.\n\nTerakhir, buat yang mau webnya dipantau terus, ada Monitoring Bulanan.\nWeb kamu dicek berkala tiap bulan — komponen yang sudah usang, sertifikat\nyang mau kedaluwarsa, dan perubahan yang mencurigakan — lalu kamu dapat\nlaporan bulanannya. Jadi tidak perlu menunggu ada masalah dulu baru ketahuan.\n\nSemua pemeriksaan yang aktif — yang mencoba menembus, bukan cuma membaca —\nhanya saya lakukan atas izin tertulis pemilik web, dan hanya untuk web\nmilik sendiri atau yang kamu kelola. Itu aturannya, dan saya pegang itu.\n\nCoba yang gratis dulu di bawah\nTidak perlu langsung memutuskan apa-apa. Coba scan gratis di bawah ini\ndulu — masukkan alamat web kamu, centang bahwa itu web milikmu, lalu\nlihat skornya. Kalau setelah itu kamu mau tanya-tanya soal detailnya,\nchat saya lewat WhatsApp, link-nya ada di hasil scan.\n<span class=\"dim\">== akhir berkas ==</span>");
+        out("<span class=\"dim\">== catatan-02.txt ==</span>\nCek keamanan web kamu, sebelum hacker yang ngecek\n\n== latar belakang ==\nBanyak web yang terlihat berjalan normal, tetapi memiliki celah\nkeamanan: HTTPS tidak aktif, header keamanan tidak ada, dan informasi\nversi server terbuka di publik. Pemilik web sering baru mengetahui\ncelah tersebut setelah terjadi penyusupan atau kebocoran data.\n\nSaya membuat fitur cek keamanan di web ini agar pemilik web dapat\nmengetahui kondisi webnya sendiri terlebih dahulu.\n\n== scan gratis ==\nScan gratis di bawah ini bersifat pasif. Pemeriksaan hanya membaca\ndata yang dipublikasikan server:\n- status HTTPS\n- masa berlaku sertifikat TLS\n- security header\n- informasi server yang terbuka di publik\n\nScan ini tidak mencoba menembus sistem dan tidak mengubah apa pun\ndi web yang diperiksa. Hasilnya berupa skor 0-100 beserta ringkasan\ntemuan. Tidak perlu mendaftar.\n\nSkor yang baik perlu dipertahankan. Skor yang rendah menunjukkan\nbagian yang perlu diperbaiki terlebih dahulu.\n\n== quick scan ==\nUntuk detail di luar skor, tersedia Quick Scan.\n- Laporan tertulis\n- Daftar temuan beserta tingkat keparahan\n- Urutan prioritas perbaikan\n- Untuk satu web kecil\n- Waktu pengerjaan: 3-5 hari kerja\n\n== full assessment ==\nUntuk web dan API yang lebih besar, atau yang mengelola data penting\ndan transaksi, tersedia Full Assessment.\n- Pemeriksaan menyeluruh web dan API\n- Mengikuti standar OWASP Top 10\n- Laporan beserta bukti temuan\n- Rekomendasi perbaikan\n- Satu kali tes ulang setelah perbaikan\n- Waktu pengerjaan: 1-2 minggu, tergantung kompleksitas\n\n== perbaikan / hardening ==\nUntuk pemilik web yang tidak ingin memperbaiki sendiri, tersedia\nlayanan Perbaikan / Hardening.\n- Perbaikan header keamanan, TLS, dan konfigurasi server\n- Tes ulang setelah perbaikan\n- Ruang lingkup dibahas terlebih dahulu, mengikuti jumlah dan\n  tingkat keparahan temuan\n\n== monitoring bulanan ==\nUntuk pemantauan berkelanjutan, tersedia Monitoring Bulanan.\n- Pemeriksaan berkala setiap bulan\n- Pemantauan komponen yang sudah usang\n- Pemantauan sertifikat yang akan kedaluwarsa\n- Laporan bulanan\n\n== aturan pemeriksaan aktif ==\nPemeriksaan aktif, yaitu pemeriksaan yang mencoba menembus sistem,\nhanya dilakukan dengan izin tertulis dari pemilik web, dan hanya\nuntuk web milik sendiri atau yang dikelola oleh pemilik tersebut.\n\n== coba scan gratis ==\nSilakan coba scan gratis di bawah ini terlebih dahulu. Masukkan\nalamat web, centang pernyataan kepemilikan, lalu lihat skornya.\nUntuk pertanyaan mengenai detail hasil scan, hubungi saya melalui\nWhatsApp. Tautan tersedia di hasil scan.\n<span class=\"dim\">== akhir berkas ==</span>");
       } else {
         out("<span class=\"dim\">== catatan.txt ==</span>\ncatatan-01.txt — Membangun platform ujian online untuk sekolah\ncatatan-02.txt — Cek keamanan web kamu, sebelum hacker yang ngecek\n<span class=\"dim\">== akhir berkas ==</span>");
       }
