@@ -133,6 +133,7 @@
 Ini situs portofolio &amp; catatan pribadi saya.
 Ketik perintah di bawah ini:</div>
     <p class="line input-line"><span class="prompt">iman@portfolio:~$</span> <input id="cmd-top" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" placeholder="Ketik perintah di sini, misal: help" aria-label="Ketik perintah terminal"></p>
+    <div class="output" id="top-output" hidden></div>
     <div class="output"><span class="dim">— atau gulir ke bawah, semuanya sudah dijalankan untukmu.</span></div>
 
     <p class="line"><span class="prompt">iman@portfolio:~$</span> <span class="cmd">whoami</span></p>
@@ -426,6 +427,25 @@ atau yang kamu kelola.</span></div>
     p.querySelector(".cmd").textContent = cmd;
     log.appendChild(p);
   }
+  // Hasil dari kotak atas tampil tepat di bawah kotak atas, bukan di bawah.
+  var topOutEl = document.getElementById("top-output");
+  function topOut(html) {
+    if (!topOutEl) return;
+    topOutEl.hidden = false;
+    var d = document.createElement("div");
+    d.className = "output";
+    d.innerHTML = html;
+    topOutEl.appendChild(d);
+  }
+  function topEcho(cmd) {
+    if (!topOutEl) return;
+    topOutEl.hidden = false;
+    var p = document.createElement("p");
+    p.className = "line";
+    p.innerHTML = '<span class="prompt">iman@portfolio:~$</span> <span class="cmd"></span>';
+    p.querySelector(".cmd").textContent = cmd;
+    topOutEl.appendChild(p);
+  }
 
   var projects = {
     ulanganku: ["UlanganKu", "https://ulanganku.com"],
@@ -436,54 +456,56 @@ atau yang kamu kelola.</span></div>
     prits: ["Prits", "https://prits.id/landing"]
   };
 
-  function run(raw) {
+  function run(raw, sink, echoFn) {
+    sink = sink || out;
+    echoFn = echoFn || echo;
     var cmd = raw.trim();
     if (!cmd) return;
-    echo(cmd);
+    echoFn(cmd);
     var parts = cmd.split(/\s+/);
     var base = parts[0].toLowerCase();
     if (base === "help") {
-      out("Perintah yang tersedia:\n  <span class=\"hl\">whoami</span>         siapa saya\n  <span class=\"hl\">contact</span>        kontak saya\n  <span class=\"hl\">ls</span>             lihat portofolio\n  <span class=\"hl\">catatan</span>        baca catatan\n  <span class=\"hl\">cek-keamanan</span>   cek keamanan web gratis\n  <span class=\"hl\">clear</span>          bersihkan layar\n  <span class=\"hl\">help</span>           tampilkan bantuan ini\n\nTip: gunakan panah atas/bawah untuk mengulang perintah.");
+      sink("Perintah yang tersedia:\n  <span class=\"hl\">whoami</span>         siapa saya\n  <span class=\"hl\">contact</span>        kontak saya\n  <span class=\"hl\">ls</span>             lihat portofolio\n  <span class=\"hl\">catatan</span>        baca catatan\n  <span class=\"hl\">cek-keamanan</span>   cek keamanan web gratis\n  <span class=\"hl\">clear</span>          bersihkan layar\n  <span class=\"hl\">help</span>           tampilkan bantuan ini\n\nTip: gunakan panah atas/bawah untuk mengulang perintah.");
     } else if (base === "whoami") {
-      out("<span class=\"hl\">Iman Firmansyah</span>\n<span class=\"dim\"># ---------------------------------------------\n# Developer yang membangun produk digital untuk\n# pendidikan dan UMKM Indonesia: dari platform ujian\n# online sampai bot customer service.\n# Stack: Flutter/Dart, Python, JavaScript, Supabase, Node.js\n# Terbuka untuk proyek dan kolaborasi. Ketik `contact`.\n# ---------------------------------------------</span>");
+      sink("<span class=\"hl\">Iman Firmansyah</span>\n<span class=\"dim\"># ---------------------------------------------\n# Developer yang membangun produk digital untuk\n# pendidikan dan UMKM Indonesia: dari platform ujian\n# online sampai bot customer service.\n# Stack: Flutter/Dart, Python, JavaScript, Supabase, Node.js\n# Terbuka untuk proyek dan kolaborasi. Ketik `contact`.\n# ---------------------------------------------</span>");
     } else if (base === "contact") {
-      out("<span class=\"dim\">== kontak.txt ==</span>\nwhatsapp : <a href=\"https://wa.me/6289671102061?text=Halo%20Iman,%20saya%20lihat%20portofoliomu\" target=\"_blank\" rel=\"noopener\">+62 896-7110-2061 ↗</a>\nemail    : <a href=\"mailto:imanfirmansyah291@gmail.com\">imanfirmansyah291@gmail.com</a>\nstatus   : terbuka untuk proyek &amp; kolaborasi\n<span class=\"dim\">== akhir berkas ==</span>");
+      sink("<span class=\"dim\">== kontak.txt ==</span>\nwhatsapp : <a href=\"https://wa.me/6289671102061?text=Halo%20Iman,%20saya%20lihat%20portofoliomu\" target=\"_blank\" rel=\"noopener\">+62 896-7110-2061 ↗</a>\nemail    : <a href=\"mailto:imanfirmansyah291@gmail.com\">imanfirmansyah291@gmail.com</a>\nstatus   : terbuka untuk proyek &amp; kolaborasi\n<span class=\"dim\">== akhir berkas ==</span>");
     } else if (base === "catatan") {
-      out("<span class=\"dim\">== catatan.txt ==</span>\ncatatan-01.txt — Membangun platform ujian online untuk sekolah\ncatatan-02.txt — Cek keamanan web kamu, sebelum hacker yang ngecek\n<span class=\"dim\">== akhir berkas ==</span>\nKetik: <span class=\"hl\">cat ~/catatan/catatan-01.txt</span> atau <span class=\"hl\">cat ~/catatan/catatan-02.txt</span> untuk membacanya.");
+      sink("<span class=\"dim\">== catatan.txt ==</span>\ncatatan-01.txt — Membangun platform ujian online untuk sekolah\ncatatan-02.txt — Cek keamanan web kamu, sebelum hacker yang ngecek\n<span class=\"dim\">== akhir berkas ==</span>\nKetik: <span class=\"hl\">cat ~/catatan/catatan-01.txt</span> atau <span class=\"hl\">cat ~/catatan/catatan-02.txt</span> untuk membacanya.");
     } else if (base === "ls") {
-      out("<span class=\"dim\">total 4</span>\n<span class=\"hl\">UlanganKu/</span>\n<span class=\"hl\">Laris-Digital/</span>\n<span class=\"hl\">Sultan-Jaya-Coco/</span>\n<span class=\"hl\">Prits/</span>");
+      sink("<span class=\"dim\">total 4</span>\n<span class=\"hl\">UlanganKu/</span>\n<span class=\"hl\">Laris-Digital/</span>\n<span class=\"hl\">Sultan-Jaya-Coco/</span>\n<span class=\"hl\">Prits/</span>");
     } else if (base === "cat") {
       var target = (parts[1] || "").toLowerCase();
       if (target.indexOf("kontak") !== -1) {
-        out("<span class=\"dim\">== kontak.txt ==</span>\nwhatsapp : <a href=\"https://wa.me/6289671102061?text=Halo%20Iman,%20saya%20lihat%20portofoliomu\" target=\"_blank\" rel=\"noopener\">+62 896-7110-2061 ↗</a>\nemail    : <a href=\"mailto:imanfirmansyah291@gmail.com\">imanfirmansyah291@gmail.com</a>\nstatus   : terbuka untuk proyek &amp; kolaborasi\n<span class=\"dim\">== akhir berkas ==</span>");
+        sink("<span class=\"dim\">== kontak.txt ==</span>\nwhatsapp : <a href=\"https://wa.me/6289671102061?text=Halo%20Iman,%20saya%20lihat%20portofoliomu\" target=\"_blank\" rel=\"noopener\">+62 896-7110-2061 ↗</a>\nemail    : <a href=\"mailto:imanfirmansyah291@gmail.com\">imanfirmansyah291@gmail.com</a>\nstatus   : terbuka untuk proyek &amp; kolaborasi\n<span class=\"dim\">== akhir berkas ==</span>");
       } else if (target.indexOf("catatan-01") !== -1) {
-        out("<span class=\"dim\">== catatan-01.txt ==</span>\n<span class=\"hl\">Membangun platform ujian online untuk sekolah</span>\n\nKenapa saya membuatnya\nDi sekolah, ujian masih banyak yang pakai kertas — mengoreksinya lambat,\nmengawasinya susah, dan hasilnya lama keluar. Saya membangun UlanganKu supaya\nujian bisa jalan online: soal tersimpan rapi di bank soal, nilai keluar\notomatis, dan guru bisa memantau siswa secara realtime.\n\nYang saya pelajari\n- Monitoring realtime harus tetap ringan walau 1.400 siswa ujian bersamaan —\n  saya sampai menguji beban berkali-kali dan mengoptimalkan servernya.\n- Koneksi siswa bisa putus kapan saja — jawaban harus tersimpan otomatis dan\n  tidak hilang walau submit gagal.\n- Guru lebih butuh kemudahan daripada fitur: yang penting gampang dipakai,\n  bukan banyak tombol.\n\nYang akan saya lakukan berikutnya\nBerikutnya saya mau aplikasinya masuk Play Store supaya siswa lebih gampang\nmenginstall, dan terus memperkuat server supaya ujian ribuan siswa serentak\ntetap stabil.\n\nCoba langsung: <a href=\"https://ulanganku.com\" target=\"_blank\" rel=\"noopener\">ulanganku.com ↗</a>\n<span class=\"dim\">== akhir berkas ==</span>");
+        sink("<span class=\"dim\">== catatan-01.txt ==</span>\n<span class=\"hl\">Membangun platform ujian online untuk sekolah</span>\n\nKenapa saya membuatnya\nDi sekolah, ujian masih banyak yang pakai kertas — mengoreksinya lambat,\nmengawasinya susah, dan hasilnya lama keluar. Saya membangun UlanganKu supaya\nujian bisa jalan online: soal tersimpan rapi di bank soal, nilai keluar\notomatis, dan guru bisa memantau siswa secara realtime.\n\nYang saya pelajari\n- Monitoring realtime harus tetap ringan walau 1.400 siswa ujian bersamaan —\n  saya sampai menguji beban berkali-kali dan mengoptimalkan servernya.\n- Koneksi siswa bisa putus kapan saja — jawaban harus tersimpan otomatis dan\n  tidak hilang walau submit gagal.\n- Guru lebih butuh kemudahan daripada fitur: yang penting gampang dipakai,\n  bukan banyak tombol.\n\nYang akan saya lakukan berikutnya\nBerikutnya saya mau aplikasinya masuk Play Store supaya siswa lebih gampang\nmenginstall, dan terus memperkuat server supaya ujian ribuan siswa serentak\ntetap stabil.\n\nCoba langsung: <a href=\"https://ulanganku.com\" target=\"_blank\" rel=\"noopener\">ulanganku.com ↗</a>\n<span class=\"dim\">== akhir berkas ==</span>");
       } else if (target.indexOf("catatan-02") !== -1) {
-        out("<span class=\"dim\">== catatan-02.txt ==</span>\nCek keamanan web kamu, sebelum hacker yang ngecek\n\n== latar belakang ==\nBanyak web yang terlihat berjalan normal, tetapi memiliki celah\nkeamanan: HTTPS tidak aktif, header keamanan tidak ada, dan informasi\nversi server terbuka di publik. Pemilik web sering baru mengetahui\ncelah tersebut setelah terjadi penyusupan atau kebocoran data.\n\nSaya membuat fitur cek keamanan di web ini agar pemilik web dapat\nmengetahui kondisi webnya sendiri terlebih dahulu.\n\n== scan gratis ==\nScan gratis di bawah ini bersifat pasif. Pemeriksaan hanya membaca\ndata yang dipublikasikan server:\n- status HTTPS\n- masa berlaku sertifikat TLS\n- security header\n- informasi server yang terbuka di publik\n\nScan ini tidak mencoba menembus sistem dan tidak mengubah apa pun\ndi web yang diperiksa. Hasilnya berupa skor 0-100 beserta ringkasan\ntemuan. Tidak perlu mendaftar.\n\nSkor yang baik perlu dipertahankan. Skor yang rendah menunjukkan\nbagian yang perlu diperbaiki terlebih dahulu.\n\n== quick scan ==\nUntuk detail di luar skor, tersedia Quick Scan.\n- Laporan tertulis\n- Daftar temuan beserta tingkat keparahan\n- Urutan prioritas perbaikan\n- Untuk satu web kecil\n- Waktu pengerjaan: 3-5 hari kerja\n\n== full assessment ==\nUntuk web dan API yang lebih besar, atau yang mengelola data penting\ndan transaksi, tersedia Full Assessment.\n- Pemeriksaan menyeluruh web dan API\n- Mengikuti standar OWASP Top 10\n- Laporan beserta bukti temuan\n- Rekomendasi perbaikan\n- Satu kali tes ulang setelah perbaikan\n- Waktu pengerjaan: 1-2 minggu, tergantung kompleksitas\n\n== perbaikan / hardening ==\nUntuk pemilik web yang tidak ingin memperbaiki sendiri, tersedia\nlayanan Perbaikan / Hardening.\n- Perbaikan header keamanan, TLS, dan konfigurasi server\n- Tes ulang setelah perbaikan\n- Ruang lingkup dibahas terlebih dahulu, mengikuti jumlah dan\n  tingkat keparahan temuan\n\n== monitoring bulanan ==\nUntuk pemantauan berkelanjutan, tersedia Monitoring Bulanan.\n- Pemeriksaan berkala setiap bulan\n- Pemantauan komponen yang sudah usang\n- Pemantauan sertifikat yang akan kedaluwarsa\n- Laporan bulanan\n\n== aturan pemeriksaan aktif ==\nPemeriksaan aktif, yaitu pemeriksaan yang mencoba menembus sistem,\nhanya dilakukan dengan izin tertulis dari pemilik web, dan hanya\nuntuk web milik sendiri atau yang dikelola oleh pemilik tersebut.\n\n== coba scan gratis ==\nSilakan coba scan gratis di bawah ini terlebih dahulu. Masukkan\nalamat web, centang pernyataan kepemilikan, lalu lihat skornya.\nUntuk pertanyaan mengenai detail hasil scan, hubungi saya melalui\nWhatsApp. Tautan tersedia di hasil scan.\n<span class=\"dim\">== akhir berkas ==</span>");
+        sink("<span class=\"dim\">== catatan-02.txt ==</span>\nCek keamanan web kamu, sebelum hacker yang ngecek\n\n== latar belakang ==\nBanyak web yang terlihat berjalan normal, tetapi memiliki celah\nkeamanan: HTTPS tidak aktif, header keamanan tidak ada, dan informasi\nversi server terbuka di publik. Pemilik web sering baru mengetahui\ncelah tersebut setelah terjadi penyusupan atau kebocoran data.\n\nSaya membuat fitur cek keamanan di web ini agar pemilik web dapat\nmengetahui kondisi webnya sendiri terlebih dahulu.\n\n== scan gratis ==\nScan gratis di bawah ini bersifat pasif. Pemeriksaan hanya membaca\ndata yang dipublikasikan server:\n- status HTTPS\n- masa berlaku sertifikat TLS\n- security header\n- informasi server yang terbuka di publik\n\nScan ini tidak mencoba menembus sistem dan tidak mengubah apa pun\ndi web yang diperiksa. Hasilnya berupa skor 0-100 beserta ringkasan\ntemuan. Tidak perlu mendaftar.\n\nSkor yang baik perlu dipertahankan. Skor yang rendah menunjukkan\nbagian yang perlu diperbaiki terlebih dahulu.\n\n== quick scan ==\nUntuk detail di luar skor, tersedia Quick Scan.\n- Laporan tertulis\n- Daftar temuan beserta tingkat keparahan\n- Urutan prioritas perbaikan\n- Untuk satu web kecil\n- Waktu pengerjaan: 3-5 hari kerja\n\n== full assessment ==\nUntuk web dan API yang lebih besar, atau yang mengelola data penting\ndan transaksi, tersedia Full Assessment.\n- Pemeriksaan menyeluruh web dan API\n- Mengikuti standar OWASP Top 10\n- Laporan beserta bukti temuan\n- Rekomendasi perbaikan\n- Satu kali tes ulang setelah perbaikan\n- Waktu pengerjaan: 1-2 minggu, tergantung kompleksitas\n\n== perbaikan / hardening ==\nUntuk pemilik web yang tidak ingin memperbaiki sendiri, tersedia\nlayanan Perbaikan / Hardening.\n- Perbaikan header keamanan, TLS, dan konfigurasi server\n- Tes ulang setelah perbaikan\n- Ruang lingkup dibahas terlebih dahulu, mengikuti jumlah dan\n  tingkat keparahan temuan\n\n== monitoring bulanan ==\nUntuk pemantauan berkelanjutan, tersedia Monitoring Bulanan.\n- Pemeriksaan berkala setiap bulan\n- Pemantauan komponen yang sudah usang\n- Pemantauan sertifikat yang akan kedaluwarsa\n- Laporan bulanan\n\n== aturan pemeriksaan aktif ==\nPemeriksaan aktif, yaitu pemeriksaan yang mencoba menembus sistem,\nhanya dilakukan dengan izin tertulis dari pemilik web, dan hanya\nuntuk web milik sendiri atau yang dikelola oleh pemilik tersebut.\n\n== coba scan gratis ==\nSilakan coba scan gratis di bawah ini terlebih dahulu. Masukkan\nalamat web, centang pernyataan kepemilikan, lalu lihat skornya.\nUntuk pertanyaan mengenai detail hasil scan, hubungi saya melalui\nWhatsApp. Tautan tersedia di hasil scan.\n<span class=\"dim\">== akhir berkas ==</span>");
       } else {
-        out("<span class=\"dim\">== catatan.txt ==</span>\ncatatan-01.txt — Membangun platform ujian online untuk sekolah\ncatatan-02.txt — Cek keamanan web kamu, sebelum hacker yang ngecek\n<span class=\"dim\">== akhir berkas ==</span>");
+        sink("<span class=\"dim\">== catatan.txt ==</span>\ncatatan-01.txt — Membangun platform ujian online untuk sekolah\ncatatan-02.txt — Cek keamanan web kamu, sebelum hacker yang ngecek\n<span class=\"dim\">== akhir berkas ==</span>");
       }
     } else if (base === "open") {
       var key = (parts[1] || "").toLowerCase();
       var p = projects[key];
       if (p) {
-        out("Membuka <span class=\"hl\">" + p[0] + "</span> di tab baru…");
+        sink("Membuka <span class=\"hl\">" + p[0] + "</span> di tab baru…");
         window.open(p[1], "_blank", "noopener");
       } else {
-        out("<span class=\"warn\">open: proyek tidak dikenal: " + esc(parts[1] || "") + "</span>\nCoba: ulanganku, laris, coco, prits");
+        sink("<span class=\"warn\">open: proyek tidak dikenal: " + esc(parts[1] || "") + "</span>\nCoba: ulanganku, laris, coco, prits");
       }
     } else if (base === "cek-aman" || base === "cek-keamanan") {
       var target = parts[1] || "";
       var confirmed = parts.indexOf("--saya-pemilik") !== -1;
-      runScan(target, confirmed, out);
+      runScan(target, confirmed, sink);
     } else if (base === "clear") {
-      log.innerHTML = "";
+      if (sink === topOut) { topOutEl.innerHTML = ""; topOutEl.hidden = true; } else { log.innerHTML = ""; }
     } else if (base === "halo" || cmd === "./halo.sh") {
-      out("<span class=\"hl\">Selamat datang.</span>\nIni situs portofolio &amp; catatan pribadi saya.");
+      sink("<span class=\"hl\">Selamat datang.</span>\nIni situs portofolio &amp; catatan pribadi saya.");
     } else {
-      out("bash: " + esc(cmd) + ": command not found — ketik 'help' untuk daftar perintah.");
+      sink("bash: " + esc(cmd) + ": command not found — ketik 'help' untuk daftar perintah.");
     }
-    window.scrollTo({ top: document.body.scrollHeight, behavior: "smooth" });
+    if (sink === out) window.scrollTo({ top: document.body.scrollHeight, behavior: "smooth" });
   }
 
   if (scanForm && scanUrlInput && scanOwnerBox && scanResult) {
@@ -510,7 +532,7 @@ atau yang kamu kelola.</span></div>
     el.addEventListener("keydown", function (e) {
       if (e.key === "Enter") {
         var v = el.value;
-        run(v);
+        if (el.id === "cmd-top") run(v, topOut, topEcho); else run(v);
         if (v.trim()) hist.push(v);
         histPos = -1;
         histSaved = "";
