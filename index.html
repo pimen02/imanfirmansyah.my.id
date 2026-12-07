@@ -58,11 +58,11 @@
   .dot.g { background: #27c93f; }
   .term-bar .title { margin-left: 6px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .term-body { padding: 20px 20px 28px; }
-  .line { margin: 18px 0 4px; word-wrap: break-word; }
+  .line { margin: 30px 0 6px; word-wrap: break-word; }
   .line:first-child { margin-top: 0; }
   .prompt { color: var(--green); font-weight: 700; }
   .cmd { color: var(--amber); }
-  .output { color: var(--white); padding-left: 2px; white-space: pre-wrap; word-wrap: break-word; }
+  .output { color: var(--white); padding-left: 2px; white-space: pre-wrap; word-wrap: break-word; margin-bottom: 10px; }
   .output .dim { color: var(--muted); }
   .output .hl { color: var(--green-soft); font-weight: 700; }
   .output .warn { color: var(--amber); }
@@ -78,7 +78,7 @@
   @keyframes blink { 50% { opacity: 0; } }
   .hint { margin-top: 26px; color: var(--muted); font-size: .85em; }
   .hint b { color: var(--green-dim); font-weight: 400; }
-  .input-line { display: flex; align-items: center; gap: 8px; }
+  .input-line { display: flex; align-items: center; gap: 8px; margin-top: 30px; background: #101a10; border: 1px solid var(--green-dim); border-radius: 8px; padding: 10px 12px; }
   .input-line input {
     flex: 1; min-width: 0;
     background: transparent; border: 0; outline: 0;
@@ -88,6 +88,7 @@
     text-shadow: inherit;
     padding: 0;
   }
+  .input-line input::placeholder { color: var(--muted); opacity: 1; }
   .scan-box { margin-top: 22px; border: 1px dashed #1e3a22; border-radius: 8px; padding: 14px; }
   .scan-box .row { display: flex; align-items: center; gap: 8px; margin: 10px 0; }
   .scan-box input[type="text"] {
@@ -288,7 +289,7 @@ atau yang kamu kelola.</span></div>
 
     <div id="log"></div>
 
-    <p class="line input-line"><span class="prompt">iman@portfolio:~$</span> <input id="cmd" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" aria-label="Ketik perintah terminal"></p>
+    <p class="line input-line"><span class="prompt">iman@portfolio:~$</span> <input id="cmd" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" placeholder="Ketik perintah di sini, misal: help" aria-label="Ketik perintah terminal"></p>
     <p class="hint"><b>$</b> coba ketik <b>help</b> lalu Enter &nbsp;·&nbsp; imanfirmansyah.my.id &nbsp;·&nbsp; dibuat dengan GitHub Pages</p>
 
   </div>
